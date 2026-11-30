@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NOMOUD AR · Putto</title>
+  <title>NOMOUD AR · Kitchen</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     body{margin:0;background:#0e0d0b;font-family:system-ui,sans-serif;color:#efe7d4}
-    kitchen_model_2-viewer{width:100vw;height:100vh;--poster-color:#0e0d0b}
+    model-viewer{width:100vw;height:100vh;--poster-color:#0e0d0b}
     .ar-btn{
       position:absolute;top:18px;right:18px;
       width:46px;height:46px;
@@ -55,8 +55,7 @@
 </head>
 <body>
 
-<!-- Putto (Nowa Huta, Krakow). 3D scan by Encapsulate3D on Sketchfab, CC BY 4.0 -->
-<kitchen_model_2-viewer
+<model-viewer
   id="mv"
   ar
   ar-modes="webxr scene-viewer quick-look"
@@ -73,7 +72,7 @@
     </svg>
   </button>
   <div class="progress" slot="progress-bar" id="progress"><div class="bar" id="bar"></div></div>
-</kitchen_model_2-viewer>
+</model-viewer>
 
 <div class="qr" id="qr">
   <div class="code" id="qrCode"></div>
@@ -82,20 +81,18 @@
 
 <button class="open-ar" id="openAr">View in AR</button>
 
-<a class="credit" href="https://sketchfab.com/3d-kitchen_model_2s/putto-3fb614eca8c142019949f3c43868667d" target="_blank" rel="noopener">3D scan: Encapsulate3D · CC BY 4.0</a>
-
 <script>
-  const kitchen_model_2S = {
-    'kitchen_model_2': { label: 'Putto', alt: 'Putto – stone ornament from Nowa Huta, Krakow – 3D kitchen_model_2' }
+  const MODELS = {
+    'kitchen_model_2': { label: 'Kitchen', alt: 'Kitchen 3D model' }
   };
   const params = new URLSearchParams(location.search);
-  const key = kitchen_model_2S[params.get('m')] ? params.get('m') : 'kitchen_model_2';
+  const key = MODELS[params.get('m')] ? params.get('m') : 'kitchen_model_2';
   const mv = document.getElementById('mv');
   mv.src = key + '.glb';
   mv.iosSrc = key + '.usdz';
-  mv.alt = kitchen_model_2S[key].alt;
-  document.getElementById('label').textContent = kitchen_model_2S[key].label;
-  document.title = 'NOMOUD AR · ' + kitchen_model_2S[key].label;
+  mv.alt = MODELS[key].alt;
+  document.getElementById('label').textContent = MODELS[key].label;
+  document.title = 'NOMOUD AR · ' + MODELS[key].label;
 
   const bar = document.getElementById('bar');
   const progress = document.getElementById('progress');
